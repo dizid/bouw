@@ -58,18 +58,11 @@ describe('photosStore', () => {
       expect(result).not.toContain('transform')
     })
 
-    it('falls back to transform when no thumbnail path', () => {
+    it.each([null, undefined])('falls back to the original when thumbnail path is %s', (thumbnailPath) => {
       const store = usePhotosStore()
-      const result = store.getPhotoThumbnailUrl('session-1/photo.jpg', null)
+      const result = store.getPhotoThumbnailUrl('session-1/photo.jpg', thumbnailPath)
 
-      expect(result).toContain('transform=true')
-    })
-
-    it('falls back to transform when thumbnail undefined', () => {
-      const store = usePhotosStore()
-      const result = store.getPhotoThumbnailUrl('session-1/photo.jpg', undefined)
-
-      expect(result).toContain('transform=true')
+      expect(result).toBe('https://storage.example.com/session-1/photo.jpg')
     })
   })
 })

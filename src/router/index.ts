@@ -17,6 +17,11 @@ const routes: RouteRecordRaw[] = [
     name: 'print-fase',
     component: () => import('@/views/FasePrintView.vue'),
   },
+  // Unknown addresses go to the job form instead of showing a blank page
+  {
+    path: '/:pathMatch(.*)*',
+    redirect: '/',
+  },
 ]
 
 const router = createRouter({

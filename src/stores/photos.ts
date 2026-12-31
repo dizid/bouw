@@ -149,6 +149,7 @@ export const usePhotosStore = defineStore('photos', () => {
       .from('job_sessions')
       .select('id')
       .eq('house_number', houseNumber)
+      .is('deleted_at', null)
 
     if (sessionsError) {
       console.error('Failed to fetch sessions:', sessionsError)
@@ -252,17 +253,9 @@ export const usePhotosStore = defineStore('photos', () => {
       return data.publicUrl
     }
 
-    // Fallback to Supabase transform (slower, cold start latency)
-    const { data } = supabase.storage
-      .from('session-photos')
-      .getPublicUrl(storagePath, {
-        transform: {
-          width: 300,
-          quality: 80
-        }
-      })
-
-    return data.publicUrl
+    // No thumbnail stored: use the original. Supabase image transforms are not
+    // enabled on this project (403 FeatureNotEnabled), so they show a broken image.
+    return getPhotoUrl(storagePath)
   }
 
   /**
